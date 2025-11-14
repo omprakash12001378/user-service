@@ -1,0 +1,220 @@
+2025-11-14T00:13:44.934+01:00  INFO 27476 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : Starting DoctorServiceApplicationTests using Java 21.0.7 with PID 27476 (started by ompra in D:\Health_care_system\backend\doctorService)
+2025-11-14T00:13:44.989+01:00  INFO 27476 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2025-11-14T00:13:46.188+01:00 DEBUG 27476 --- [doctorservice] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [D:\Health_care_system\backend\doctorService\target\classes\com\hcs\doctorService\client\UserServiceClient.class]
+2025-11-14T00:13:46.721+01:00  INFO 27476 --- [doctorservice] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-14T00:13:46.930+01:00  INFO 27476 --- [doctorservice] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 194 ms. Found 1 JPA repository interface.
+2025-11-14T00:13:47.605+01:00  INFO 27476 --- [doctorservice] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b65a1c81-da70-3e3c-aa0b-95b3429e3ad1
+2025-11-14T00:13:48.656+01:00  INFO 27476 --- [doctorservice] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-14T00:13:48.782+01:00  INFO 27476 --- [doctorservice] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.2.Final
+2025-11-14T00:13:48.844+01:00  INFO 27476 --- [doctorservice] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-11-14T00:13:49.270+01:00  INFO 27476 --- [doctorservice] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-14T00:13:49.311+01:00  INFO 27476 --- [doctorservice] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-11-14T00:13:50.508+01:00  INFO 27476 --- [doctorservice] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d12f065
+2025-11-14T00:13:50.510+01:00  INFO 27476 --- [doctorservice] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-11-14T00:13:50.646+01:00  WARN 27476 --- [doctorservice] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-14T00:13:50.674+01:00  INFO 27476 --- [doctorservice] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.43
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-11-14T00:13:52.076+01:00  INFO 27476 --- [doctorservice] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-14T00:13:52.267+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create table doctor_certifications (
+        doctor_id binary(16) not null,
+        certification varchar(255)
+    ) engine=InnoDB
+2025-11-14T00:13:52.398+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create table doctor_languages (
+        doctor_id binary(16) not null,
+        language varchar(255)
+    ) engine=InnoDB
+2025-11-14T00:13:52.523+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create table doctor_working_days (
+        doctor_id binary(16) not null,
+        working_day enum ('FRIDAY','MONDAY','SATURDAY','SUNDAY','THURSDAY','TUESDAY','WEDNESDAY')
+    ) engine=InnoDB
+2025-11-14T00:13:52.639+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create table doctors (
+        id binary(16) not null,
+        address varchar(500),
+        availability_end_time time(6),
+        availability_start_time time(6),
+        biography TEXT,
+        city varchar(100),
+        consultation_fee decimal(10,2),
+        country varchar(100),
+        created_at datetime(6) not null,
+        date_of_birth date,
+        department varchar(100),
+        doctor_number varchar(50) not null,
+        email varchar(100) not null,
+        experience_years integer,
+        first_name varchar(100) not null,
+        gender enum ('FEMALE','MALE','OTHER'),
+        is_active bit not null,
+        is_available_for_consultation bit not null,
+        last_name varchar(100) not null,
+        license_expiry_date date,
+        license_issuing_authority varchar(200),
+        license_number varchar(100) not null,
+        phone_number varchar(20) not null,
+        postal_code varchar(20),
+        qualification varchar(200),
+        rating decimal(3,2),
+        room_number varchar(20),
+        specialization enum ('ANESTHESIOLOGY','CARDIOLOGY','DERMATOLOGY','ENDOCRINOLOGY','ENT','GASTROENTEROLOGY','GENERAL_PRACTICE','GYNECOLOGY','NEPHROLOGY','NEUROLOGY','ONCOLOGY','OPHTHALMOLOGY','ORTHOPEDICS','PEDIATRICS','PSYCHIATRY','PULMONOLOGY','RADIOLOGY','RHEUMATOLOGY','SURGERY','UROLOGY') not null,
+        state varchar(100),
+        total_reviews integer,
+        updated_at datetime(6),
+        user_id binary(16) not null,
+        primary key (id)
+    ) engine=InnoDB
+2025-11-14T00:13:52.760+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create index idx_doctor_user_id 
+       on doctors (user_id)
+2025-11-14T00:13:52.887+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create index idx_doctor_email 
+       on doctors (email)
+2025-11-14T00:13:52.979+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create index idx_doctor_specialization 
+       on doctors (specialization)
+2025-11-14T00:13:53.073+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    create index idx_doctor_license 
+       on doctors (license_number)
+2025-11-14T00:13:53.169+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       drop index UKoft2xiqunhspw4f28o62afhqc
+2025-11-14T00:13:53.241+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       add constraint UKoft2xiqunhspw4f28o62afhqc unique (doctor_number)
+2025-11-14T00:13:53.367+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       drop index UK1xu5x0jae737xae254t4rgcd1
+2025-11-14T00:13:53.434+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       add constraint UK1xu5x0jae737xae254t4rgcd1 unique (license_number)
+2025-11-14T00:13:53.531+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       drop index UKt1f6cueqyjwx5ghew9ar1exe3
+2025-11-14T00:13:53.599+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       add constraint UKt1f6cueqyjwx5ghew9ar1exe3 unique (user_id)
+2025-11-14T00:13:53.693+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctor_certifications 
+       add constraint FK1xg0y86uxbpli9h3wjcpene1v 
+       foreign key (doctor_id) 
+       references doctors (id)
+2025-11-14T00:13:53.833+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctor_languages 
+       add constraint FK4rky73gosx78tpdqf22bes64o 
+       foreign key (doctor_id) 
+       references doctors (id)
+2025-11-14T00:13:53.985+01:00 DEBUG 27476 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctor_working_days 
+       add constraint FK4e627j34k51029fgie6pse8q3 
+       foreign key (doctor_id) 
+       references doctors (id)
+2025-11-14T00:13:54.141+01:00  INFO 27476 --- [doctorservice] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-14T00:13:54.751+01:00 DEBUG 27476 --- [doctorservice] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2025-11-14T00:13:55.216+01:00  INFO 27476 --- [doctorservice] [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'userservice' URL not provided. Will try picking an instance via load-balancing.
+2025-11-14T00:13:57.550+01:00  INFO 27476 --- [doctorservice] [main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2025-11-14T00:13:57.658+01:00  WARN 27476 --- [doctorservice] [main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2025-11-14T00:13:57.704+01:00  INFO 27476 --- [doctorservice] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2025-11-14T00:13:57.840+01:00  INFO 27476 --- [doctorservice] [main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2025-11-14T00:13:57.891+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2025-11-14T00:13:57.897+01:00  INFO 27476 --- [doctorservice] [main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-11-14T00:13:57.910+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2025-11-14T00:13:57.910+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2025-11-14T00:13:57.910+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2025-11-14T00:13:57.911+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2025-11-14T00:13:57.911+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2025-11-14T00:13:57.911+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2025-11-14T00:13:57.911+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2025-11-14T00:13:58.499+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2025-11-14T00:13:58.501+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2025-11-14T00:13:58.503+01:00  INFO 27476 --- [doctorservice] [main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2025-11-14T00:13:58.506+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1763075638505 with initial instances count: 7
+2025-11-14T00:13:58.514+01:00  INFO 27476 --- [doctorservice] [main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DOCTORSERVICE with eureka with status UP
+2025-11-14T00:13:58.515+01:00  INFO 27476 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1763075638515, current=UP, previous=STARTING]
+2025-11-14T00:13:58.517+01:00  INFO 27476 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082: registering service...
+2025-11-14T00:13:58.542+01:00  INFO 27476 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : Started DoctorServiceApplicationTests in 14.215 seconds (process running for 16.318)
+2025-11-14T00:13:58.663+01:00  INFO 27476 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - registration status: 204
+2025-11-14T00:13:59.422+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application DOCTORSERVICE with eureka with status DOWN
+2025-11-14T00:13:59.423+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1763075639423, current=DOWN, previous=UP]
+2025-11-14T00:13:59.425+01:00  INFO 27476 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082: registering service...
+2025-11-14T00:13:59.438+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-11-14T00:13:59.442+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-11-14T00:13:59.457+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-11-14T00:13:59.459+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2025-11-14T00:13:59.463+01:00  INFO 27476 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - registration status: 204
+2025-11-14T00:13:59.464+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2025-11-14T00:13:59.503+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - deregister  status: 200
+2025-11-14T00:13:59.504+01:00  INFO 27476 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
+2025-11-14T00:20:04.925+01:00  INFO 9208 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : Starting DoctorServiceApplicationTests using Java 21.0.7 with PID 9208 (started by ompra in D:\Health_care_system\backend\doctorService)
+2025-11-14T00:20:04.928+01:00  INFO 9208 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2025-11-14T00:20:06.082+01:00 DEBUG 9208 --- [doctorservice] [main] o.s.c.openfeign.FeignClientsRegistrar$1  : Identified candidate component class: file [D:\Health_care_system\backend\doctorService\target\classes\com\hcs\doctorService\client\UserServiceClient.class]
+2025-11-14T00:20:06.638+01:00  INFO 9208 --- [doctorservice] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-11-14T00:20:06.835+01:00  INFO 9208 --- [doctorservice] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 183 ms. Found 1 JPA repository interface.
+2025-11-14T00:20:07.330+01:00  INFO 9208 --- [doctorservice] [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=b65a1c81-da70-3e3c-aa0b-95b3429e3ad1
+2025-11-14T00:20:08.324+01:00  INFO 9208 --- [doctorservice] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-11-14T00:20:08.417+01:00  INFO 9208 --- [doctorservice] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.2.Final
+2025-11-14T00:20:08.455+01:00  INFO 9208 --- [doctorservice] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-11-14T00:20:08.738+01:00  INFO 9208 --- [doctorservice] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-11-14T00:20:08.771+01:00  INFO 9208 --- [doctorservice] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-11-14T00:20:09.370+01:00  INFO 9208 --- [doctorservice] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@34d72f06
+2025-11-14T00:20:09.372+01:00  INFO 9208 --- [doctorservice] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-11-14T00:20:09.499+01:00  WARN 9208 --- [doctorservice] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-11-14T00:20:09.516+01:00  INFO 9208 --- [doctorservice] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 8.0.43
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-11-14T00:20:10.681+01:00  INFO 9208 --- [doctorservice] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-11-14T00:20:10.861+01:00 DEBUG 9208 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       modify column gender enum ('FEMALE','MALE','OTHER')
+2025-11-14T00:20:10.998+01:00 DEBUG 9208 --- [doctorservice] [main] org.hibernate.SQL                        : 
+    alter table doctors 
+       modify column specialization enum ('ANESTHESIOLOGY','CARDIOLOGY','DERMATOLOGY','ENDOCRINOLOGY','ENT','GASTROENTEROLOGY','GENERAL_PRACTICE','GYNECOLOGY','NEPHROLOGY','NEUROLOGY','ONCOLOGY','OPHTHALMOLOGY','ORTHOPEDICS','PEDIATRICS','PSYCHIATRY','PULMONOLOGY','RADIOLOGY','RHEUMATOLOGY','SURGERY','UROLOGY') not null
+2025-11-14T00:20:11.568+01:00  INFO 9208 --- [doctorservice] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-11-14T00:20:12.248+01:00 DEBUG 9208 --- [doctorservice] [main] o.s.c.openfeign.FeignClientFactoryBean   : Creating a FeignClientFactoryBean.
+2025-11-14T00:20:12.665+01:00  INFO 9208 --- [doctorservice] [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'userservice' URL not provided. Will try picking an instance via load-balancing.
+2025-11-14T00:20:14.684+01:00  INFO 9208 --- [doctorservice] [main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestTemplate.
+2025-11-14T00:20:14.762+01:00  WARN 9208 --- [doctorservice] [main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2025-11-14T00:20:14.796+01:00  INFO 9208 --- [doctorservice] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2025-11-14T00:20:14.896+01:00  INFO 9208 --- [doctorservice] [main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+2025-11-14T00:20:14.921+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+2025-11-14T00:20:14.924+01:00  INFO 9208 --- [doctorservice] [main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+2025-11-14T00:20:14.931+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+2025-11-14T00:20:14.931+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+2025-11-14T00:20:14.931+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+2025-11-14T00:20:14.931+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+2025-11-14T00:20:14.932+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+2025-11-14T00:20:14.932+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+2025-11-14T00:20:14.932+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+2025-11-14T00:20:15.387+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+2025-11-14T00:20:15.390+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 30
+2025-11-14T00:20:15.393+01:00  INFO 9208 --- [doctorservice] [main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+2025-11-14T00:20:15.396+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1763076015394 with initial instances count: 7
+2025-11-14T00:20:15.404+01:00  INFO 9208 --- [doctorservice] [main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application DOCTORSERVICE with eureka with status UP
+2025-11-14T00:20:15.405+01:00  INFO 9208 --- [doctorservice] [main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1763076015405, current=UP, previous=STARTING]
+2025-11-14T00:20:15.407+01:00  INFO 9208 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082: registering service...
+2025-11-14T00:20:15.430+01:00  INFO 9208 --- [doctorservice] [main] c.h.d.DoctorServiceApplicationTests      : Started DoctorServiceApplicationTests in 10.955 seconds (process running for 12.503)
+2025-11-14T00:20:15.544+01:00  INFO 9208 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - registration status: 204
+2025-11-14T00:20:16.210+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] o.s.c.n.e.s.EurekaServiceRegistry        : Unregistering application DOCTORSERVICE with eureka with status DOWN
+2025-11-14T00:20:16.210+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1763076016210, current=DOWN, previous=UP]
+2025-11-14T00:20:16.212+01:00  INFO 9208 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082: registering service...
+2025-11-14T00:20:16.229+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-11-14T00:20:16.231+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-11-14T00:20:16.243+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-11-14T00:20:16.243+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Shutting down DiscoveryClient ...
+2025-11-14T00:20:16.254+01:00  INFO 9208 --- [doctorservice] [DiscoveryClient-InstanceInfoReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - registration status: 204
+2025-11-14T00:20:16.255+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Unregistering ...
+2025-11-14T00:20:16.294+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_DOCTORSERVICE/SaggamOmprakashReddy.mshome.net:doctorservice:8082 - deregister  status: 200
+2025-11-14T00:20:16.294+01:00  INFO 9208 --- [doctorservice] [SpringApplicationShutdownHook] com.netflix.discovery.DiscoveryClient    : Completed shut down of DiscoveryClient
